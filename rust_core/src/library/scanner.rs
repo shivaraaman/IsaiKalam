@@ -9,7 +9,7 @@ use std::fs::Metadata;
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
-use lofty::config::ParseOptions;
+use lofty::config::{ParseOptions, ParsingMode};
 use lofty::file::{AudioFile, TaggedFile, TaggedFileExt};
 use lofty::probe::Probe;
 use lofty::tag::ItemKey;
@@ -115,8 +115,14 @@ struct FileTags {
 }
 
 fn read_tags(path: &Path) -> lofty::error::Result<FileTags> {
+    // Relaxed parsing keeps the readable fields of files with slightly broken
+    // tags (for example ID3 dates with stray characters) instead of failing.
     let tagged = Probe::open(path)?
-        .options(ParseOptions::new().read_cover_art(false))
+        .options(
+            ParseOptions::new()
+                .read_cover_art(false)
+                .parsing_mode(ParsingMode::Relaxed),
+        )
         .guess_file_type()?
         .read()?;
     let duration_ms = u64::try_from(tagged.properties().duration().as_millis())
