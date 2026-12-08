@@ -1,0 +1,10 @@
+[package]
+name = "isaikalam"
+version = "0.1.0"
+edition = "2021"
+description = "IsaiKalam — a local-first music engine. Your music. Your device. Your space."
+authors = ["shiva"]
+
+[dependencies]
+walkdir = "2"
+clap = { version = "4", features = ["derive"] }

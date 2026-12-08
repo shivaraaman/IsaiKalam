@@ -1,0 +1,49 @@
+# ---------- Rust ----------
+**/target/
+
+# ---------- Flutter / Dart ----------
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+**/doc/api/
+
+# ---------- Android / Gradle ----------
+**/.gradle/
+**/.cxx/
+**/.externalNativeBuild/
+**/captures/
+**/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+*.iml
+*.apk
+*.aab
+
+# ---------- Signing keys and secrets: never commit ----------
+*.jks
+*.keystore
+*.p12
+*.pem
+*.pepk
+key.properties
+.env
+.env.*
+!.env.example
+
+# ---------- Website ----------
+node_modules/
+
+# ---------- IDEs and OS ----------
+.idea/
+.vscode/
+.fleet/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
