@@ -12,11 +12,14 @@ Flutter/Android/Gradle step for the first time, explain it in one or two lines.
 
 ## Status (9 Dec 2026)
 
-- Planning is done: blueprint v1.0 and a structured review (both in the
-  claude.ai Project "IsaiKalam"; Shiva can export the blueprint to
-  docs/BLUEPRINT.md).
-- No code exists yet. Everything below is planned until it builds and its
-  tests pass.
+- Planning is done: blueprint v1.0 is in docs/BLUEPRINT.md; the structured
+  review is in the claude.ai Project "IsaiKalam".
+- Step 1 (repo and docs) is done. Step 2 (rust_core: models, errors, library
+  sources, queue, Tamil search, isaikalam-cli) is built and tested; see the
+  README status table. No GitHub remote yet.
+- Step 0 is not finished on this PC: GitHub CLI, Flutter, Android Studio
+  (SDK, adb, NDK), JDK and the Rust Android targets were missing on 9 Dec 2026.
+- Everything else below is planned until it builds and its tests pass.
 - New direction: Spotify-level premium UI/UX with its own Tamil identity
   (docs/DESIGN.md), a download website, and a fully automated GitHub release
   pipeline (docs/ROADMAP.md).

@@ -1,10 +1,29 @@
 [package]
-name = "isaikalam"
+name = "rust_core"
 version = "0.1.0"
 edition = "2021"
-description = "IsaiKalam — a local-first music engine. Your music. Your device. Your space."
-authors = ["shiva"]
+rust-version = "1.80"
+description = "IsaiKalam core: library model, play queue and Tamil-aware search. Your music. Your device. Your space."
+license = "MIT"
+publish = false
+
+[lib]
+name = "rust_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "isaikalam-cli"
+path = "src/bin/isaikalam-cli.rs"
+required-features = ["cli"]
+
+[features]
+default = ["fs-scan", "cli"]
+# Desktop folder scanning (walkdir + tag reading). Android feeds tracks from MediaStore instead.
+fs-scan = ["dep:walkdir", "dep:lofty"]
+# The isaikalam-cli binary.
+cli = ["fs-scan", "dep:clap"]
 
 [dependencies]
-walkdir = "2"
-clap = { version = "4", features = ["derive"] }
+walkdir = { version = "2", optional = true }
+lofty = { version = "0.22", optional = true }
+clap = { version = "4", features = ["derive"], optional = true }
